@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>签字确认</title>
+    <script type="module" crossorigin src="./assets/index-Y1q3Gbph.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BIz7xPWS.css">
+  </head>
+  <body class="wizard">
+    <div id="loading" class="loading">正在加载…</div>
+    <div id="error" class="error" hidden></div>
+
+    <main id="app" hidden>
+      <header class="top">
+        <span class="brand"><img id="brand-logo" hidden alt="" /><b id="brand-name"></b>
+          <a class="help-link" id="help-link" href="#" target="_blank" rel="noopener" style="margin-left: 6px">帮助</a></span>
+        <span class="quota-pill" title="每完成一份签字消耗 1 次">
+          剩余 <b id="quota">-</b> 次<span class="muted" style="margin-left: 4px">· 已用 <span id="used">0</span></span>
+          <button class="link-btn" id="btn-redeem">充值</button>
+        </span>
+      </header>
+      <h2 class="headline">对多维表格中数据进行签字确认</h2>
+      <p class="subline">成员通过链接或扫码核对信息并签字，结果自动回填表格</p>
+
+      <ol class="steps" id="steps" data-current="1">
+        <li data-step="1"><i>1</i>选择数据</li>
+        <li data-step="2"><i>2</i>设置确认单</li>
+        <li data-step="3"><i>3</i>创建完成</li>
+      </ol>
+
+      <!-- ① 选择数据 -->
+      <section class="step" id="step-1">
+        <label class="label required">数据表</label>
+        <select id="table-select"></select>
+
+        <label class="label required">确认单内容（共计 <span id="field-total">0</span> 个，已选中 <span id="field-checked">0</span> 个）</label>
+        <div class="row gap">
+          <label class="small"><input type="checkbox" id="hide-empty" /> 隐藏为空数据项</label>
+          <label class="small"><input type="checkbox" id="hide-zero" /> 隐藏为0数据项</label>
+        </div>
+        <ul class="field-list" id="field-list"></ul>
+        <p class="muted small">拖动 ⋮⋮ 调整在确认单中的显示顺序</p>
+      </section>
+
+      <!-- ② 设置确认单 -->
+      <section class="step" id="step-2" hidden>
+        <label class="label required">确认单名称</label>
+        <input id="form-title" maxlength="50" />
+
+        <label class="label">签字确认是否验证身份</label>
+        <select id="verify-mode">
+          <option value="none">不验证（持有链接即可签字）</option>
+          <option value="phone">手机号验证</option>
+          <option value="sms" data-sms>短信验证码验证</option>
+        </select>
+        <p class="muted small" id="verify-help"></p>
+
+        <label class="label">签字方式</label>
+        <select id="sign-mode">
+          <option value="handwrite">手写签名</option>
+          <option value="sms" data-sms>短信验证码确认（代替手写签名）</option>
+          <option value="both" data-sms>手写签名 + 短信验证码</option>
+        </select>
+
+        <div class="switch-row">
+          <span>生成签字入口时短信通知成员</span>
+          <label class="switch"><input type="checkbox" id="notify" data-sms /><span></span></label>
+        </div>
+        <p class="muted small">开启后，每条记录生成入口时自动把签字链接短信发给该记录的手机号。</p>
+
+        <div id="phone-wrap" hidden>
+          <label class="label required">手机号字段</label>
+          <select id="phone-field"></select>
+        </div>
+        <p class="warn-text small" id="sms-off" hidden>系统尚未配置短信服务，短信相关选项不可用，请联系管理员在管理后台开通。</p>
+
+        <div class="switch-row">
+          <span>表中新增数据是否同步创建确认单</span>
+          <label class="switch"><input type="checkbox" id="auto-sync" /><span></span></label>
+        </div>
+        <p class="muted small">开启后，新增的记录会自动生成「在线签字确认」入口。</p>
+
+        <label class="label">签字后回填</label>
+        <div class="row gap">
+          <label class="small"><input type="checkbox" id="out-time" checked /> 签字时间</label>
+          <label class="small"><input type="checkbox" id="out-image" checked /> 签名图片</label>
+          <label class="small"><input type="checkbox" id="out-doc" /> 确认单文件（Word）</label>
+        </div>
+        <div class="doc-opts" id="doc-opts" hidden>
+          <div class="seg">
+            <label><input type="radio" name="doc-style" value="default" checked /><span>默认样式</span></label>
+            <label><input type="radio" name="doc-style" value="template" /><span>使用 Word 模板</span></label>
+          </div>
+          <div id="tpl-box" hidden>
+            <div class="tpl-file" id="tpl-file"></div>
+            <div class="row gap">
+              <label class="btn small primary">上传模板<input type="file" id="tpl-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden /></label>
+              <a class="btn small" id="tpl-sample" href="#" target="_blank" rel="noopener">下载示例模板</a>
+              <button class="btn small" id="tpl-del" hidden>删除模板</button>
+            </div>
+            <div id="tpl-check"></div>
+            <p class="muted small">
+              在 Word 中用 <code>{{列名}}</code> 作为占位符，签字后按记录内容替换生成确认单。可用：任意列名（附件列插入图片）、<code>{{签名}}</code>、<code>{{签字时间}}</code>、<code>{{签字日期}}</code>、<code>{{确认单名称}}</code>。
+            </p>
+          </div>
+        </div>
+
+        <label class="label required">多维表格授权码</label>
+        <input id="pbt" type="password" placeholder="pt-xxxxxxxx" autocomplete="off" />
+        <p class="muted small" id="pbt-help">
+          仅用于读取确认单中勾选的字段、生成签字入口和回填签字结果。获取方式：多维表格右上角「插件」→「自定义插件」→「获取授权码」。
+          <a id="pbt-privacy" href="#" target="_blank" rel="noopener">数据安全说明</a>
+        </p>
+      </section>
+
+      <!-- ③ 创建完成 -->
+      <section class="step" id="step-3" hidden>
+        <div class="done-panel">
+          <div id="done-mark"></div>
+          <div class="done-title">创建完成</div>
+          <p class="muted small" id="done-text"></p>
+          <div id="qr-wrap" class="qr-card">
+            <canvas id="qr"></canvas>
+            <div class="muted small">「<span id="qr-title"></span>」扫码签字确认</div>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="notify-box" id="notify-box" hidden>
+          <span id="notify-info"></span>
+          <button class="btn small" id="btn-notify">发送短信通知</button>
+        </div>
+        <div class="row gap center">
+          <button class="btn small" id="btn-fill">为新记录生成入口</button>
+          <button class="btn small" id="btn-refresh">刷新进度</button>
+        </div>
+      </section>
+
+      <footer class="bottom">
+        <div id="foot-1">
+          <button class="btn" id="btn-preview">在线预览</button>
+          <button class="btn primary" id="btn-next">下一步</button>
+        </div>
+        <div id="foot-2" hidden>
+          <button class="btn" id="btn-prev">上一步</button>
+          <button class="btn primary" id="btn-finish">下一步</button>
+        </div>
+        <div id="foot-3" hidden>
+          <button class="btn" id="btn-edit">重新编辑</button>
+          <button class="btn" id="btn-copy">复制链接</button>
+          <button class="btn primary" id="btn-download">下载二维码</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 在线预览 -->
+    <div class="modal" id="preview-modal" hidden>
+      <div class="phone">
+        <div class="phone-head">
+          <b id="pv-title"></b> <span class="tag">未确认</span>
+          <button class="link-btn" id="pv-close">关闭预览</button>
+        </div>
+        <div id="pv-items" class="items"></div>
+        <div class="sign-title">签字确认</div>
+        <div class="muted small">请在下方区域内签字</div>
+        <div class="pad-box"><span class="pad-hint">签 名 区 域</span></div>
+        <div class="row gap"><button class="btn" disabled>清除重写</button><button class="btn primary grow" disabled>签好了，提交</button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </body>
+</html>
