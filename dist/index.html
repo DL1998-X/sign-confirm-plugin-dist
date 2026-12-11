@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>签字确认</title>
-    <script type="module" crossorigin src="./assets/index-C_lZzz-Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bnb4kp9E.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Cm_54TB7.css">
   </head>
   <body class="wizard">
@@ -53,6 +53,7 @@
           <option value="none">不验证（持有链接即可签字）</option>
           <option value="phone">手机号验证</option>
           <option value="sms" data-sms>短信验证码验证</option>
+          <option value="feishu" data-feishu hidden>飞书身份验证（在飞书中打开自动识别）</option>
         </select>
         <p class="muted small" id="verify-help"></p>
 
@@ -61,7 +62,9 @@
           <option value="handwrite">手写签名</option>
           <option value="sms" data-sms>短信验证码确认（代替手写签名）</option>
           <option value="both" data-sms>手写签名 + 短信验证码</option>
+          <option value="click" data-feishu hidden>飞书身份确认（点击即完成）</option>
         </select>
+        <p class="muted small" id="click-help" hidden>成员在飞书中打开链接，系统自动确认飞书身份，核对后点击「确认无误」即完成签字；凭证留存飞书身份、时间与 IP。</p>
 
         <div id="batch-wrap" hidden>
           <div class="switch-row">
@@ -74,6 +77,13 @@
         <div id="phone-wrap" hidden>
           <label class="label required">手机号字段</label>
           <select id="phone-field" data-no-i18n></select>
+        </div>
+        <div id="notify-wrap" hidden>
+          <div class="switch-row">
+            <span>自动发送飞书签字通知</span>
+            <label class="switch"><input type="checkbox" id="feishu-notify" /><span></span></label>
+          </div>
+          <p class="muted small">开启后，系统按手机号找到飞书成员，由机器人发送「查看并签字」消息，点击即可打开签字；同一人多份合并为一条，新增记录也会自动通知。</p>
         </div>
         <p class="warn-text small" id="sms-off" hidden>系统尚未配置短信服务，短信相关选项不可用，请联系管理员在管理后台开通。</p>
 
@@ -132,6 +142,10 @@
         <div class="row gap center">
           <button class="btn small" id="btn-fill">为新记录生成入口</button>
           <button class="btn small" id="btn-refresh">刷新进度</button>
+        </div>
+        <div class="row gap center" id="notify-actions" hidden>
+          <button class="btn small" id="btn-notify">发送飞书通知</button>
+          <button class="btn small" id="btn-remind">提醒未签字成员</button>
         </div>
       </section>
 
