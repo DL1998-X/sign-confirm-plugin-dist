@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>签字确认</title>
-    <script type="module" crossorigin src="./assets/index-B_Te_gzi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-E8yYuiqr.css">
+    <script type="module" crossorigin src="./assets/index-8s-G_d9U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-pjZvgrbx.css">
   </head>
   <body class="wizard">
     <div id="loading" class="loading">正在加载…</div>
@@ -13,7 +13,7 @@
 
     <main id="app" hidden>
       <header class="top">
-        <span class="brand"><img id="brand-logo" hidden alt="" /><b id="brand-name"></b>
+        <span class="brand"><img id="brand-logo" hidden alt="" /><b id="brand-name" data-no-i18n></b>
           <a class="help-link" id="help-link" href="#" target="_blank" rel="noopener" style="margin-left: 6px">帮助</a></span>
         <span class="quota-pill" title="每完成一份签字消耗 1 次">
           <span id="quota-label">剩余 <b id="quota">-</b> 次</span><span id="quota-unlimited" hidden><b>不限次数</b></span><span class="muted" style="margin-left: 4px">· 已用 <span id="used">0</span></span>
@@ -32,7 +32,7 @@
       <!-- ① 选择数据 -->
       <section class="step" id="step-1">
         <label class="label required">数据表</label>
-        <select id="table-select"></select>
+        <select id="table-select" data-no-i18n></select>
 
         <label class="label required">确认单内容（共计 <span id="field-total">0</span> 个，已选中 <span id="field-checked">0</span> 个）</label>
         <div class="row gap">
@@ -73,7 +73,7 @@
 
         <div id="phone-wrap" hidden>
           <label class="label required">手机号字段</label>
-          <select id="phone-field"></select>
+          <select id="phone-field" data-no-i18n></select>
         </div>
         <p class="warn-text small" id="sms-off" hidden>系统尚未配置短信服务，短信相关选项不可用，请联系管理员在管理后台开通。</p>
 
@@ -124,7 +124,7 @@
           <p class="muted small" id="done-text"></p>
           <div id="qr-wrap" class="qr-card">
             <canvas id="qr"></canvas>
-            <div class="muted small">「<span id="qr-title"></span>」扫码签字确认</div>
+            <div class="muted small">「<span id="qr-title" data-no-i18n></span>」扫码签字确认</div>
           </div>
         </div>
         <div class="stats" id="stats"></div>
@@ -156,10 +156,10 @@
     <div class="modal" id="preview-modal" hidden>
       <div class="phone">
         <div class="phone-head">
-          <b id="pv-title"></b> <span class="tag">未确认</span>
+          <b id="pv-title" data-no-i18n></b> <span class="tag">未确认</span>
           <button class="link-btn" id="pv-close">关闭预览</button>
         </div>
-        <div id="pv-items" class="items"></div>
+        <div id="pv-items" class="items" data-no-i18n></div>
         <div class="sign-title">签字确认</div>
         <div class="muted small">请在下方区域内签字</div>
         <div class="pad-box"><span class="pad-hint">签 名 区 域</span></div>
