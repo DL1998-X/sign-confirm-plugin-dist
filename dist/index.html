@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>签字确认</title>
-    <script type="module" crossorigin src="./assets/index-Y1q3Gbph.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BIz7xPWS.css">
+    <script type="module" crossorigin src="./assets/index-CMu9RzkQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D8aRNuvm.css">
   </head>
   <body class="wizard">
     <div id="loading" class="loading">正在加载…</div>
@@ -62,12 +62,6 @@
           <option value="sms" data-sms>短信验证码确认（代替手写签名）</option>
           <option value="both" data-sms>手写签名 + 短信验证码</option>
         </select>
-
-        <div class="switch-row">
-          <span>生成签字入口时短信通知成员</span>
-          <label class="switch"><input type="checkbox" id="notify" data-sms /><span></span></label>
-        </div>
-        <p class="muted small">开启后，每条记录生成入口时自动把签字链接短信发给该记录的手机号。</p>
 
         <div id="phone-wrap" hidden>
           <label class="label required">手机号字段</label>
@@ -126,10 +120,6 @@
           </div>
         </div>
         <div class="stats" id="stats"></div>
-        <div class="notify-box" id="notify-box" hidden>
-          <span id="notify-info"></span>
-          <button class="btn small" id="btn-notify">发送短信通知</button>
-        </div>
         <div class="row gap center">
           <button class="btn small" id="btn-fill">为新记录生成入口</button>
           <button class="btn small" id="btn-refresh">刷新进度</button>
